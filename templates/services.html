@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="k">SERVICES & PRICING</div>
+  <h1>High-demand, high-ticket AI services</h1>
+  <p class="sub">Pick a service → submit intake → choose setup payment or monthly subscription.</p>
+</div>
+
+<div class="grid">
+  {% for s in services %}
+  <div class="card">
+    <div class="k">{{ s.key|replace("_"," ")|upper }}</div>
+    <h3>{{ s.name }}</h3>
+    <p class="sub"><b>Who buys:</b> {{ s.who }}</p>
+    <p class="sub"><b>Setup:</b> {{ s.setup_range }}<br><b>Monthly:</b> {{ s.monthly_range }}</p>
+
+    <div style="margin-top:10px">
+      <b class="sub">Deliverables:</b>
+      <ul class="sub">
+        {% for o in s.outcomes %}
+          <li>{{ o }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+      <a class="btn primary" href="{{ url_for('intake', service_key=s.key) }}">Start intake →</a>
+      <a class="btn ghost" href="{{ url_for('checkout_options', service_key=s.key) }}">Checkout options</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

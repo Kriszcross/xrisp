@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="k">XRISP AI SERVICES</div>
+  <h1>We automate your business with AI + ML.</h1>
+  <p class="sub">
+    High-ticket setups + monthly retainers. We remove repetitive work, improve follow-ups, increase clarity,
+    and deliver client-ready reports using AI. Not “cool tools” — real outcomes.
+  </p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+    <a class="btn primary" href="{{ url_for('services') }}">View Services & Pricing →</a>
+    <a class="btn ghost" href="{{ url_for('analyze') }}">Open Deliverable Engine</a>
+  </div>
+  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+    <span class="tag">Automation</span><span class="tag">Outreach</span><span class="tag">Chatbots</span>
+    <span class="tag">Real Estate</span><span class="tag">Finance</span><span class="tag">Marketing</span>
+    <span class="tag">Compliance</span><span class="tag">Jobs</span>
+  </div>
+</div>
+
+<div class="grid">
+  {% for s in services %}
+  <div class="card">
+    <div class="k">{{ s.key|replace("_"," ")|upper }}</div>
+    <h3>{{ s.name }}</h3>
+    <p class="sub"><b>Who:</b> {{ s.who }}</p>
+    <p class="sub"><b>Setup:</b> {{ s.setup_range }}<br><b>Monthly:</b> {{ s.monthly_range }}</p>
+    <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn primary" href="{{ url_for('intake', service_key=s.key) }}">Start intake →</a>
+      <a class="btn ghost" href="{{ url_for('analyze', service=s.key) }}">Run deliverable</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

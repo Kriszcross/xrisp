@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="k">DELIVERABLE ENGINE</div>
+  <h1>{{ service.name }}</h1>
+  <p class="sub">Upload a PDF/CSV/XLSX/TXT to generate a client-ready analysis using AI. ML demo runs on CSVs with a “won” column.</p>
+
+  <form method="post" enctype="multipart/form-data" style="margin-top:12px">
+    <label class="lab">Upload file</label>
+    <input class="in" type="file" name="file" accept=".pdf,.csv,.xlsx,.txt">
+    <button class="btn primary" style="margin-top:10px" type="submit">Generate deliverable →</button>
+  </form>
+</div>
+
+{% if result %}
+<div class="card">
+  <div class="k">RAW</div>
+  <p class="sub"><b>File:</b> {{ result.filename }} · <b>Type:</b> {{ result.ext }} · <b>Words:</b> {{ result.word_count }}</p>
+
+  {% if result.keywords %}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      {% for w,c in result.keywords %}
+        <span class="tag">{{ w }} · {{ c }}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if result.table_preview_html %}
+    <h3>Table preview</h3>
+    <div style="max-height:260px;overflow:auto">{{ result.table_preview_html|safe }}</div>
+  {% endif %}
+</div>
+
+<div class="card">
+  <div class="k">AI OUTPUT</div>
+  {% if result.ai %}
+    <h3>Summary</h3>
+    <p class="sub">{{ result.ai.summary }}</p>
+
+    <h3>Key insights</h3>
+    <ul class="sub">{% for x in result.ai.key_insights %}<li>{{ x }}</li>{% endfor %}</ul>
+
+    <h3>Risks</h3>
+    <ul class="sub">{% for x in result.ai.risks %}<li>{{ x }}</li>{% endfor %}</ul>
+
+    <h3>Recommended actions</h3>
+    <ul class="sub">{% for x in result.ai.recommended_actions %}<li>{{ x }}</li>{% endfor %}</ul>
+
+    <h3>Deliverables</h3>
+    <ul class="sub">{% for x in result.ai.deliverables %}<li>{{ x }}</li>{% endfor %}</ul>
+  {% endif %}
+</div>
+
+{% if result.ml %}
+<div class="card">
+  <div class="k">ML DEMO</div>
+  <p class="sub">Top features influencing “won” prediction:</p>
+  <ul class="sub">{% for item in result.ml %}<li>{{ item.feature }} ({{ item.importance }})</li>{% endfor %}</ul>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}
+

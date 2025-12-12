@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="k">SUCCESS</div>
+  <h1>Payment successful</h1>
+  <p class="sub">You’re set. Next step: submit intake (or we’ll reach out if you already did).</p>
+  <a class="btn primary" href="{{ url_for('services') }}">Back to services →</a>
+</div>
+{% endblock %}
+

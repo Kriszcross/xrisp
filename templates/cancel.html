@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="k">CANCELED</div>
+  <h1>Payment canceled</h1>
+  <p class="sub">No worries. You can restart checkout anytime.</p>
+  <a class="btn primary" href="{{ url_for('services') }}">Back to services →</a>
+</div>
+{% endblock %}

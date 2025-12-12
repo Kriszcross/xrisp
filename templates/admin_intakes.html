@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="k">ADMIN</div>
+  <h1>Latest intakes</h1>
+  <p class="sub">This is your internal pipeline. Don’t share this page publicly.</p>
+</div>
+
+<div class="card">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Created</th><th>Service</th><th>Name</th><th>Email</th><th>Company</th><th>Budget</th><th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+        <tr>
+          <td>{{ r["created_at"] }}</td>
+          <td>{{ r["service_key"] }}</td>
+          <td>{{ r["name"] }}</td>
+          <td>{{ r["email"] }}</td>
+          <td>{{ r["company"] }}</td>
+          <td>{{ r["budget"] }}</td>
+          <td>{{ r["status"] }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="k">INTAKE</div>
+  <h1>{{ service.name }}</h1>
+  <p class="sub"><b>Setup:</b> {{ service.setup_range }} · <b>Monthly:</b> {{ service.monthly_range }}</p>
+
+  <form method="post">
+    <label class="lab">Name</label>
+    <input class="in" name="name" required>
+
+    <label class="lab">Email</label>
+    <input class="in" name="email" required>
+
+    <label class="lab">Company (optional)</label>
+    <input class="in" name="company">
+
+    <label class="lab">Industry</label>
+    <input class="in" name="industry" placeholder="Real estate / agency / medical / etc.">
+
+    <label class="lab">Budget range</label>
+    <input class="in" name="budget" placeholder="$500/mo / $2k setup / etc.">
+
+    <label class="lab">Goals</label>
+    <textarea class="in" name="goals" rows="4" placeholder="What do you want automated? What’s painful right now?"></textarea>
+
+    <label class="lab">Notes (links, tools you use, etc.)</label>
+    <textarea class="in" name="notes" rows="4" placeholder="Gmail, Google Sheets, HubSpot, QuickBooks, etc."></textarea>
+
+    <div style="margin-top:12px">
+      <button class="btn primary" type="submit">Submit intake →</button>
+      <a class="btn ghost" href="{{ url_for('services') }}">Back</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
